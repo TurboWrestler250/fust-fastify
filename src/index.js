@@ -1,14 +1,18 @@
 import fastify from "fastify";
-import {setTimeout} from 'node:timers/promises';
 import fastifyAutoload from "@fastify/autoload";
+import fastifyMysql from '@fastify/mysql';
+import {setTimeout} from 'node:timers/promises';
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-
 const app = fastify({
-    logger: true
+    logger: false
 });
 
+app.register(fastifyMysql, {
+  connectionString: 'mysql://root@localhost/w3schools',
+  promise: true
+});
 
 app.decorate('users', []);
 
@@ -24,10 +28,6 @@ app.get('/', async (req, res) => {
     await setTimeout(4000);
     return {message: 'pippo'};
 });
-
-
-
-
 
 
 
